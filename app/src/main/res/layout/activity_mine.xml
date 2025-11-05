@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mine_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <!-- User Info -->
+    <TextView
+        android:id="@+id/tvUserId"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="User ID: "
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvReferralCode"
+        android:layout_below="@id/tvUserId"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Referral Code: "
+        android:layout_marginTop="4dp"
+        android:textSize="16sp"/>
+
+    <TextView
+        android:id="@+id/tvReferredBy"
+        android:layout_below="@id/tvReferralCode"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Referred By: "
+        android:layout_marginTop="4dp"
+        android:textSize="16sp" />
+
+    <!-- Balance and Spins -->
+    <TextView
+        android:id="@+id/tvBalance"
+        android:layout_below="@id/tvReferredBy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Balance: ₹0.00"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp" />
+
+    <TextView
+        android:id="@+id/tvSpins"
+        android:layout_below="@id/tvBalance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Spins available: 0"
+        android:textSize="16sp"
+        android:layout_marginTop="4dp" />
+
+    <Button
+        android:id="@+id/btnSpinWheel"
+        android:layout_below="@id/tvSpins"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Open Spin Wheel"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Bank Details Section -->
+    <TextView
+        android:id="@+id/tvBankSectionLabel"
+        android:layout_below="@id/btnSpinWheel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Bank Details"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginTop="24dp"/>
+
+    <EditText
+        android:id="@+id/etAccountNumber"
+        android:layout_below="@id/tvBankSectionLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Account Number"
+        android:inputType="number"
+        android:layout_marginTop="8dp" />
+
+    <EditText
+        android:id="@+id/etBankName"
+        android:layout_below="@id/etAccountNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Bank Name"
+        android:inputType="textCapWords"
+        android:layout_marginTop="8dp" />
+
+    <EditText
+        android:id="@+id/etIfsc"
+        android:layout_below="@id/etBankName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="IFSC Code"
+        android:inputType="text"
+        android:layout_marginTop="8dp" />
+
+    <Button
+        android:id="@+id/btnSaveBankDetails"
+        android:layout_below="@id/etIfsc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Save Bank Details"
+        android:layout_marginTop="12dp" />
+
+    <!-- Withdrawal Section -->
+    <TextView
+        android:id="@+id/tvWithdrawSectionLabel"
+        android:layout_below="@id/btnSaveBankDetails"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Withdraw"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginTop="24dp" />
+
+    <TextView
+        android:id="@+id/tvAvailableBalance"
+        android:layout_below="@id/tvWithdrawSectionLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Available Balance: ₹0.00"
+        android:layout_marginTop="8dp"
+        android:textSize="16sp" />
+
+    <Spinner
+        android:id="@+id/spinnerWithdrawAmounts"
+        android:layout_below="@id/tvAvailableBalance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/tvWithdrawalCharge"
+        android:layout_below="@id/spinnerWithdrawAmounts"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Withdrawal Charge: 6%"
+        android:layout_marginTop="8dp"
+        android:textSize="14sp"/>
+
+    <Button
+        android:id="@+id/btnSubmitWithdraw"
+        android:layout_below="@id/tvWithdrawalCharge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Submit Withdrawal"
+        android:layout_marginTop="12dp"/>
+
+    <!-- Withdrawal History Label -->
+    <TextView
+        android:id="@+id/tvWithdrawalHistoryLabel"
+        android:layout_below="@id/btnSubmitWithdraw"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Withdrawal History"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginTop="24dp"/>
+
+    <!-- Withdrawal History RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvWithdrawalHistory"
+        android:layout_below="@id/tvWithdrawalHistoryLabel"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_marginTop="8dp"
+        android:scrollbars="vertical"/>
+
+    <!-- Earnings Section -->
+    <TextView
+        android:id="@+id/tvShareEarnings"
+        android:layout_below="@id/rvWithdrawalHistory"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Share Earnings: ₹0.00"
+        android:layout_marginTop="16dp"
+        android:textSize="16sp"
+        android:textStyle="bold"/>
+
+    <!-- Tasks Button -->
+    <Button
+        android:id="@+id/btnOpenTasks"
+        android:layout_below="@id/tvShareEarnings"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Open Tasks"
+        android:layout_marginTop="16dp" />
+
+    <!-- Customer Service Button -->
+    <Button
+        android:id="@+id/btnCustomerService"
+        android:layout_alignParentBottom="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Customer Service"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Slidable Banner placeholder: bottom right -->
+    <FrameLayout
+        android:id="@+id/bannerFrame"
+        android:layout_width="200dp"
+        android:layout_height="80dp"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="16dp"
+        android:background="#CCCCCC" />
+
+</RelativeLayout>
